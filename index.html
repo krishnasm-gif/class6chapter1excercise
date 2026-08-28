@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>बाल बगीचा: आम ले लो आम - मज़ेदार खेल!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@700;900&family=Ramabhadra&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF5722;
+            --secondary: #4CAF50;
+            --accent: #FFC107;
+            --bg-sky: #E1F5FE;
+            --card-bg: #FFFFFF;
+            --text-dark: #2C3E50;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            margin: 0;
+            padding: 0;
+            touch-action: manipulation;
+        }
+
+        body {
+            font-family: 'Baloo 2', 'Nunito', 'Ramabhadra', sans-serif;
+            background: linear-gradient(180deg, #B3E5FC 0%, #E8F5E9 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px 8px;
+            color: var(--text-dark);
+        }
+
+        #game-container {
+            width: 100%;
+            max-width: 880px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 12px 30px var(--shadow), 0 0 0 6px #FFF9C4;
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            background: #FFF8E1;
+            padding: 8px 14px;
+            border-radius: 16px;
+            border: 2px dashed #FFE082;
+        }
+
+        .stat-badge {
+            font-size: 1rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .timer-box {
+            color: #D84315;
+            background: #FBE9E7;
+            padding: 4px 10px;
+            border-radius: 50px;
+            border: 1.5px solid #FFAB91;
+        }
+
+        .score-box {
+            color: #2E7D32;
+            background: #E8F5E9;
+            padding: 4px 10px;
+            border-radius: 50px;
+            border: 1.5px solid #A5D6A7;
+        }
+
+        .level-indicator {
+            font-size: 0.85rem;
+            color: #6A1B9A;
+            background: #F3E5F5;
+            padding: 4px 8px;
+            border-radius: 50px;
+            font-weight: 700;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .active-screen {
+            display: flex;
+            animation: bounceIn 0.35s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: #E64A19;
+            margin-bottom: 4px;
+            text-shadow: 1.5px 1.5px 0px #FFE0B2;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            color: #2E7D32;
+            margin-bottom: 4px;
+        }
+
+        .sub-heading-te {
+            font-size: 0.95rem;
+            color: #388E3C;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        p.instruction {
+            font-size: 0.95rem;
+            color: #455A64;
+            margin-bottom: 10px;
+        }
+
+        .telugu-guide-card {
+            background: #E8F5E9;
+            border: 2px solid #A5D6A7;
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            text-align: left;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+
+        .telugu-guide-card h3 {
+            font-size: 1rem;
+            color: #1B5E20;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .telugu-guide-card ul {
+            list-style: none;
+            padding-left: 0;
+            font-size: 0.88rem;
+            color: #2E7D32;
+            line-height: 1.45;
+        }
+
+        .telugu-guide-card ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 3px;
+        }
+
+        .telugu-guide-card ul li::before {
+            content: "👉";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .poem-card {
+            background: #FFFDE7;
+            border: 2px solid #FFF59D;
+            border-radius: 16px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            line-height: 1.45;
+            font-size: 1rem;
+            color: #37474F;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            width: 100%;
+        }
+
+        .poem-card span.highlight {
+            color: #E64A19;
+            font-weight: 800;
+            background: #FFE082;
+            padding: 1px 4px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .interactive-area {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin: 2px 0 10px 0;
+        }
+
+        /* Matching Grid */
+        .match-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+
+        .match-card {
+            background: #F1F8E9;
+            border: 2.5px solid #C5E1A5;
+            border-radius: 14px;
+            padding: 8px 4px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #AED581;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 70px;
+        }
+
+        .match-card:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #AED581;
+        }
+
+        .match-card.selected {
+            background: #FFE082 !important;
+            border-color: #FFB300 !important;
+            box-shadow: 0 3px 0 #FFA000 !important;
+            color: #B71C1C !important;
+        }
+
+        .match-card.mismatch-shake {
+            background: #FFCDD2 !important;
+            border-color: #E57373 !important;
+            box-shadow: 0 3px 0 #EF5350 !important;
+            animation: shake 0.3s;
+        }
+
+        .match-card.matched {
+            background: #A5D6A7 !important;
+            border-color: #66BB6A !important;
+            box-shadow: none !important;
+            cursor: default;
+            color: #1B5E20;
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        /* Spelling Builder Styles */
+        .target-display {
+            font-size: 3rem;
+            margin-bottom: 2px;
+        }
+
+        .meaning-subtext {
+            font-size: 1.1rem;
+            color: #546E7A;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .slots-container {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .letter-slot {
+            min-width: 48px;
+            height: 52px;
+            padding: 0 6px;
+            border: 2.5px dashed #90A4AE;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: #ECEFF1;
+            color: #263238;
+            cursor: pointer;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+        }
+
+        .letter-slot.filled {
+            border: 2.5px solid #4CAF50;
+            background: #E8F5E9;
+            color: #2E7D32;
+            box-shadow: 0 3px 0 #81C784;
+        }
+
+        .letter-bank {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .letter-btn {
+            min-width: 52px;
+            height: 52px;
+            padding: 0 8px;
+            border-radius: 12px;
+            border: 2.5px solid #81D4FA;
+            background: #E1F5FE;
+            color: #0277BD;
+            font-size: 1.6rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #4FC3F7;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .letter-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #4FC3F7;
+        }
+
+        .letter-btn.used {
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .btn-action {
+            background: linear-gradient(180deg, #FF7043 0%, #F4511E 100%);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            border-radius: 50px;
+            box-shadow: 0 4px 0 #BF360C;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-action:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #BF360C;
+        }
+
+        .btn-secondary-action {
+            background: #ECEFF1;
+            color: #455A64;
+            border: 2px solid #CFD8DC;
+            padding: 6px 14px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        .feedback-bubble {
+            min-height: 24px;
+            font-weight: 800;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2px 0;
+        }
+
+        .correct-text {
+            color: #2E7D32;
+            animation: pulse 0.3s;
+        }
+
+        .wrong-text {
+            color: #C62828;
+            animation: shake 0.3s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25%, 75% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 7px;
+            background: #ECEFF1;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #FFB74D, #4CAF50);
+            transition: width 0.3s ease;
+        }
+
+        .telugu-badge {
+            font-size: 0.8rem;
+            color: #795548;
+            background: #EFEBE9;
+            padding: 1px 4px;
+            border-radius: 4px;
+            margin-top: 2px;
+            font-family: sans-serif;
+            font-weight: 600;
+        }
+
+        .history-section {
+            width: 100%;
+            margin-top: 16px;
+            border-top: 2px dashed #CFD8DC;
+            padding-top: 10px;
+        }
+
+        details.history-box {
+            background: #FAFAFA;
+            border: 2px solid #E0E0E0;
+            border-radius: 14px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        details.history-box[open] {
+            background: #FFFFFF;
+            border-color: #81C784;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        summary.history-summary {
+            font-weight: 800;
+            font-size: 0.92rem;
+            color: #37474F;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            outline: none;
+        }
+
+        .summary-badge {
+            background: #E8F5E9;
+            color: #2E7D32;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            border: 1px solid #A5D6A7;
+        }
+
+        .history-content {
+            margin-top: 8px;
+            max-height: 180px;
+            overflow-y: auto;
+            border-radius: 8px;
+        }
+
+        table.history-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            text-align: center;
+        }
+
+        table.history-table th {
+            background: #E8F5E9;
+            color: #1B5E20;
+            padding: 6px 4px;
+            border-bottom: 2px solid #C8E6C9;
+        }
+
+        table.history-table td {
+            padding: 6px 4px;
+            border-bottom: 1px solid #EEEEEE;
+            color: #455A64;
+        }
+
+        table.history-table tr:nth-child(even) {
+            background: #F9FBE7;
+        }
+
+        @media (max-width: 600px) {
+            #game-container {
+                padding: 12px 10px;
+            }
+            .match-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6px;
+            }
+            h1 {
+                font-size: 1.45rem;
+            }
+            .letter-slot {
+                min-width: 44px;
+                height: 48px;
+                font-size: 1.4rem;
+            }
+            .letter-btn {
+                min-width: 46px;
+                height: 46px;
+                font-size: 1.4rem;
+            }
+            .target-display {
+                font-size: 2.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <header>
+        <div class="stat-badge timer-box">
+            ⏰ <span id="timer">05:00</span>
+        </div>
+        <div class="level-indicator" id="stage-badge">पाठ्यक्रम: कक्षा ६</div>
+        <div class="stat-badge score-box">
+            ⭐ अंक: <span id="score">0</span>
+        </div>
+    </header>
+
+    <div class="progress-bar-container">
+        <div class="progress-fill" id="progress-bar"></div>
+    </div>
+
+    <!-- SCREEN 1: WELCOME -->
+    <div id="screen-welcome" class="screen active-screen">
+        <h1>🥭 बाल बगीचा: आम ले लो आम!</h1>
+        <p class="instruction">పిల్లలు! ఈ 5 నిమిషాల సరదా ఆట ద్వారా మొదటి పాఠంలోని హిందీ పదాలను సులభంగా నేర్చుకోండి.</p>
+        
+        <div class="telugu-guide-card">
+            <h3>🎮 ఆట ఎలా ఆడాలి? (How to Play):</h3>
+            <ul>
+                <li><strong>సమయం (Time):</strong> ఈ ఆటకు మొత్తం <strong>5 నిమిషాల</strong> సమయం ఉంటుంది.</li>
+                <li><strong>మొబైల్ అనుకూలం:</strong> మొబైల్ ఫోన్లలో టచ్ సులభంగా పనిచేస్తుంది. తప్పు జరిగినా అక్షరాలను తొలగించి మళ్ళీ ఎంచుకోవచ్చు.</li>
+                <li><strong>దశ 1 - సరిపోల్చడం:</strong> హిందీ పదాలను వాటి అర్థాలతో జతపరచండి.</li>
+                <li><strong>దశ 2 - అక్షరాల కలయిక (Spelling):</strong> చిత్రానికి తగిన అక్షరాలను వరుసగా నొక్కండి. అక్షరం తప్పుగా పడితే దానిపై నొక్కి తొలగించవచ్చు!</li>
+            </ul>
+        </div>
+
+        <div class="poem-card">
+            📖 <strong>पाठ १ बालगीत (గేయం):</strong><br>
+            एक <span class="highlight">छोटी</span> सी <span class="highlight">लड़की</span>,<br>
+            देख रही थी <span class="highlight">टोकरी</span>।<br>
+            टोकरी में क्या हैं?<br>
+            <span class="highlight">अनार</span> हैं या <span class="highlight">आम</span>?<br>
+            दिखने में हैं <span class="highlight">पीले-पीले</span>,<br>
+            नाम इसका <strong>आम</strong> है! 🥭
+        </div>
+
+        <button class="btn-action" id="btn-start-game">
+            🚀 ఆట ప్రారంభించండి (Start Game)
+        </button>
+    </div>
+
+    <!-- SCREEN 2: MATCHING (PHASE 1) -->
+    <div id="screen-matching" class="screen">
+        <h2>🧩 चरण १: सही जोड़ी मिलाइए</h2>
+        <div class="sub-heading-te">దశ 1: సరైన హిందీ పదం మరియు దాని తెలుగు అర్థాన్ని క్లిక్ చేసి జతపరచండి!</div>
+
+        <div class="interactive-area">
+            <div class="match-grid" id="match-grid"></div>
+            <div class="feedback-bubble" id="match-feedback"></div>
+            <button class="btn-secondary-action" id="btn-skip-to-spell">
+                ⏩ తదుపరి వ్యాయామానికి వెళ్ళు (Skip to Step 2)
+            </button>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: SPELLING BUILDER (PHASE 2 - MOBILE OPTIMIZED) -->
+    <div id="screen-spelling" class="screen">
+        <h2>🔤 चरण २: शब्द बनाइए</h2>
+        <div class="sub-heading-te">దశ 2: క్రింది అక్షరాలను వరుసగా నొక్కి పదాన్ని రూపొందించండి!</div>
+
+        <div class="interactive-area">
+            <div class="target-display" id="spell-image">🥭</div>
+            <div class="meaning-subtext" id="spell-hint">మామిడి పండు (Mango)</div>
+
+            <!-- Tap on filled slots to remove letter if needed -->
+            <div class="slots-container" id="letter-slots"></div>
+
+            <div class="letter-bank" id="letter-bank"></div>
+
+            <div class="feedback-bubble" id="spell-feedback"></div>
+            
+            <div class="action-row">
+                <button class="btn-secondary-action" id="btn-reset-current-word">
+                    🔄 అక్షరాలు సరిదిద్దు (Clear Word)
+                </button>
+                <button class="btn-secondary-action" id="btn-skip-spell-word">
+                    ⏩ తర్వాత పదం (Next Word)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 4: GAME OVER -->
+    <div id="screen-gameover" class="screen">
+        <h1>🎉 शाबाश! అభినందనలు!</h1>
+        <p class="instruction" id="completion-status">మీరు మొదటి పాఠంలోని అన్ని ముఖ్యమైన పదాలను విజయవంతంగా నేర్చుకున్నారు!</p>
+
+        <div class="poem-card" style="font-size: 1.15rem; padding: 14px;">
+            🏆 మొత్తం స్కోరు (Final Score): <strong style="color: #E64A19;" id="final-score">0</strong> / 100<br>
+            ⏱️ పట్టిన సమయం (Time Taken): <strong style="color: #2E7D32;" id="final-time">00:00</strong><br><br>
+            🌟 <strong>మీరు నేర్చుకున్న పదాలు (Learned Words):</strong><br>
+            🥭 आम (మామిడిపండు) | 🍎 अनार (దానిమ్మ) | 🧺 टोकरी (బుట్ట)<br>
+            👧 लड़की (బాలిక) | 💛 पीला (పసుపు) | 🌱 छोटी (చిన్నది) | 🏷️ नाम (పేరు)
+        </div>
+
+        <button class="btn-action" id="btn-restart-game">
+            🔄 మళ్ళీ ఆడండి (Play Again)
+        </button>
+    </div>
+
+    <!-- BOTTOM PERMANENT RECORD HISTORY -->
+    <div class="history-section">
+        <details class="history-box" id="history-dropdown" open>
+            <summary class="history-summary">
+                <span>📊 ఆట శాశ్వత రికార్డు వివరాలు (Permanent Play History)</span>
+                <span class="summary-badge" id="play-count-badge">ఆడిన సార్లు: 0</span>
+            </summary>
+            <div class="history-content">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>ఆట #</th>
+                            <th>తేదీ & సమయం</th>
+                            <th>ఫలితం</th>
+                            <th>సమయం</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body">
+                        <tr>
+                            <td colspan="4" style="color: #90A4AE; padding: 10px;">ఇంకా ఏ ఆటా ప్రారంభం కాలేదు.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </details>
+    </div>
+</div>
+
+<script>
+    /* ================= DATA POOLS ================= */
+    const rawMatchPairs = [
+        { id: '1', display: '🥭 आम', type: 'target', matchId: '1' },
+        { id: '1m', display: 'Mango<div class="telugu-badge">మామిడిపండు</div>', type: 'match', matchId: '1' },
+        { id: '2', display: '🧺 टोकरी', type: 'target', matchId: '2' },
+        { id: '2m', display: 'Basket<div class="telugu-badge">బుట్ట</div>', type: 'match', matchId: '2' },
+        { id: '3', display: '🍎 अनार', type: 'target', matchId: '3' },
+        { id: '3m', display: 'Pomegranate<div class="telugu-badge">దానిమ్మ</div>', type: 'match', matchId: '3' },
+        { id: '4', display: '👧 लड़की', type: 'target', matchId: '4' },
+        { id: '4m', display: 'Girl<div class="telugu-badge">బాలిక</div>', type: 'match', matchId: '4' },
+        { id: '5', display: '💛 पीला', type: 'target', matchId: '5' },
+        { id: '5m', display: 'Yellow<div class="telugu-badge">పసుపు రంగు</div>', type: 'match', matchId: '5' },
+        { id: '6', display: '🌱 छोटी', type: 'target', matchId: '6' },
+        { id: '6m', display: 'Small<div class="telugu-badge">చిన్నది</div>', type: 'match', matchId: '6' }
+    ];
+
+    // Explicit segment units for robust mobile Hindi rendering & matching
+    const rawSpellingTasks = [
+        { word: 'आम', segments: ['आ', 'म'], extraLetters: ['न', 'र'], icon: '🥭', hint: 'మామిడి పండు (Mango)' },
+        { word: 'अनार', segments: ['अ', 'ना', 'र'], extraLetters: ['म', 'आ'], icon: '🍎', hint: 'దానిమ్మ పండు (Pomegranate)' },
+        { word: 'नाम', segments: ['ना', 'म'], extraLetters: ['आ', 'अ'], icon: '🏷️', hint: 'పేరు (Name)' },
+        { word: 'टोकरी', segments: ['टो', 'क', 'री'], extraLetters: ['ना', 'म'], icon: '🧺', hint: 'బుట్ట (Basket)' },
+        { word: 'मामा', segments: ['मा', 'मा'], extraLetters: ['ना', 'रा'], icon: '👨', hint: 'మేనమామ (Maternal Uncle)' }
+    ];
+
+    function shuffleArray(array) {
+        let arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    let activeSpellingTasks = [];
+    let timeLeft = 300;
+    let timerInterval = null;
+    let score = 0;
+    let currentSpellIndex = 0;
+    let currentSpellSlots = []; // stores objects: { char, btnId }
+    let selectedMatchCard = null;
+    let matchedCount = 0;
+    let isEvaluating = false;
+    let currentGameId = null;
+    let gameStartTime = null;
+
+    /* ================= SOUND SYNTHESIS ================= */
+    let audioCtx = null;
+    function getAudioContext() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+        return audioCtx;
+    }
+
+    function playTone(freq, type, duration) {
+        try {
+            const ctx = getAudioContext();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.value = freq;
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + duration);
+            osc.stop(ctx.currentTime + duration);
+        } catch(e) {}
+    }
+
+    function soundCorrect() {
+        playTone(523.25, 'sine', 0.12);
+        setTimeout(() => playTone(659.25, 'sine', 0.2), 100);
+    }
+
+    function soundWrong() {
+        playTone(200, 'sawtooth', 0.2);
+    }
+
+    function soundWin() {
+        playTone(440, 'triangle', 0.15);
+        setTimeout(() => playTone(554.37, 'triangle', 0.15), 120);
+        setTimeout(() => playTone(659.25, 'triangle', 0.35), 240);
+    }
+
+    /* ================= PERMANENT RECORD SYSTEM ================= */
+    const STORAGE_KEY = 'hindi_bal_bagicha_permanent_records_v2';
+
+    function getStoredRecords() {
+        try {
+            const data = localStorage.getItem(STORAGE_KEY);
+            return data ? JSON.parse(data) : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function createSessionRecord() {
+        const records = getStoredRecords();
+        const now = new Date();
+        const formattedDate = `${now.toLocaleDateString()} ${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit', second:'2-digit'})}`;
+        
+        currentGameId = Date.now();
+        gameStartTime = Date.now();
+
+        const initialRecord = {
+            id: currentGameId,
+            gameNumber: records.length + 1,
+            dateTime: formattedDate,
+            score: '0 / 100 (ఆడుతున్నారు...)',
+            duration: '0 నిమి 0 సెక',
+            completed: false
+        };
+
+        records.unshift(initialRecord);
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        } catch (e) {}
+
+        renderHistoryRecords();
+    }
+
+    function updateLiveSessionRecord(isFinal = false, isWin = false) {
+        if (!currentGameId) return;
+
+        const records = getStoredRecords();
+        const recIndex = records.findIndex(r => r.id === currentGameId);
+        if (recIndex === -1) return;
+
+        const elapsedSec = Math.max(1, Math.floor((Date.now() - gameStartTime) / 1000));
+        let m = Math.floor(elapsedSec / 60);
+        let s = elapsedSec % 60;
+        let durationFormatted = `${m} నిమి ${s} సెక`;
+
+        let statusText = '';
+        if (isFinal) {
+            statusText = `${score} / 100 (${isWin ? 'విజయం ⭐' : 'ముగిసింది'})`;
+        } else {
+            statusText = `${score} / 100 (ఆడుతున్నారు...)`;
+        }
+
+        records[recIndex].score = statusText;
+        records[recIndex].duration = durationFormatted;
+        records[recIndex].completed = isFinal;
+
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        } catch (e) {}
+
+        renderHistoryRecords();
+    }
+
+    function renderHistoryRecords() {
+        const records = getStoredRecords();
+        const badge = document.getElementById('play-count-badge');
+        const tbody = document.getElementById('history-table-body');
+
+        badge.textContent = `ఆడిన సార్లు: ${records.length}`;
+
+        if (records.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4" style="color: #90A4AE; padding: 10px;">ఇంకా ఏ ఆటా ప్రారంభం కాలేదు.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = records.map(rec => `
+            <tr>
+                <td><strong>#${rec.gameNumber}</strong></td>
+                <td>${rec.dateTime}</td>
+                <td><span style="color: ${rec.score.includes('⭐') ? '#2E7D32' : '#E64A19'}; font-weight:700;">${rec.score}</span></td>
+                <td>${rec.duration}</td>
+            </tr>
+        `).join('');
+    }
+
+    /* ================= TIMER & FLOW ================= */
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+            if (timeLeft % 5 === 0) {
+                updateLiveSessionRecord(false);
+            }
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                endGame(false);
+            }
+        }, 1000);
+    }
+
+    function switchScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active-screen'));
+        document.getElementById(screenId).classList.add('active-screen');
+    }
+
+    function updateScore(points) {
+        score += points;
+        document.getElementById('score').textContent = score;
+        updateLiveSessionRecord(false);
+    }
+
+    function updateProgress(percent) {
+        document.getElementById('progress-bar').style.width = percent + '%';
+    }
+
+    function startGame() {
+        getAudioContext();
+        score = 0;
+        timeLeft = 300;
+        updateScore(0);
+        createSessionRecord();
+        startTimer();
+        initMatchingGame();
+    }
+
+    /* ================= PHASE 1: JUMBLED MATCHING ================= */
+    function initMatchingGame() {
+        switchScreen('screen-matching');
+        document.getElementById('stage-badge').textContent = 'దశ 1: శబ్ద మిలాన్';
+        updateProgress(15);
+        matchedCount = 0;
+        selectedMatchCard = null;
+        isEvaluating = false;
+
+        const grid = document.getElementById('match-grid');
+        grid.innerHTML = '';
+
+        const jumbledCards = shuffleArray(rawMatchPairs);
+
+        jumbledCards.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'match-card';
+            card.innerHTML = item.display;
+            card.dataset.matchId = item.matchId;
+
+            // Touch / Click Handler
+            card.addEventListener('click', (e) => {
+                e.preventDefault();
+                onMatchCardClick(card);
+            });
+
+            grid.appendChild(card);
+        });
+    }
+
+    function onMatchCardClick(card) {
+        if (isEvaluating || card.classList.contains('matched')) return;
+
+        if (card === selectedMatchCard) {
+            card.classList.remove('selected');
+            selectedMatchCard = null;
+            return;
+        }
+
+        if (!selectedMatchCard) {
+            selectedMatchCard = card;
+            card.classList.add('selected');
+        } else {
+            isEvaluating = true;
+            const firstCard = selectedMatchCard;
+            const secondCard = card;
+            secondCard.classList.add('selected');
+
+            if (firstCard.dataset.matchId === secondCard.dataset.matchId) {
+                soundCorrect();
+                firstCard.classList.remove('selected');
+                secondCard.classList.remove('selected');
+                firstCard.classList.add('matched');
+                secondCard.classList.add('matched');
+                selectedMatchCard = null;
+                matchedCount++;
+                updateScore(10);
+                showFeedback('match-feedback', '✨ సరిగ్గా సరిపోయింది! (Correct Match!)', 'correct-text');
+
+                updateProgress(15 + (matchedCount / (rawMatchPairs.length / 2)) * 35);
+                isEvaluating = false;
+
+                if (matchedCount >= rawMatchPairs.length / 2) {
+                    setTimeout(initSpellingGame, 700);
+                }
+            } else {
+                soundWrong();
+                firstCard.classList.add('mismatch-shake');
+                secondCard.classList.add('mismatch-shake');
+                showFeedback('match-feedback', '❌ తప్పు జత! మళ్ళీ ప్రయత్నించండి.', 'wrong-text');
+
+                setTimeout(() => {
+                    firstCard.classList.remove('selected', 'mismatch-shake');
+                    secondCard.classList.remove('selected', 'mismatch-shake');
+                    selectedMatchCard = null;
+                    isEvaluating = false;
+                }, 400);
+            }
+        }
+    }
+
+    /* ================= PHASE 2: SPELLING BUILDER (MOBILE RELIABLE) ================= */
+    function initSpellingGame() {
+        switchScreen('screen-spelling');
+        document.getElementById('stage-badge').textContent = 'దశ 2: వర్ణ జోడ్నా';
+        
+        activeSpellingTasks = shuffleArray(rawSpellingTasks);
+        currentSpellIndex = 0;
+        loadSpellingWord();
+    }
+
+    function loadSpellingWord() {
+        if (currentSpellIndex >= activeSpellingTasks.length) {
+            endGame(true);
+            return;
+        }
+
+        const task = activeSpellingTasks[currentSpellIndex];
+        currentSpellSlots = [];
+
+        document.getElementById('spell-image').textContent = task.icon;
+        document.getElementById('spell-hint').textContent = task.hint;
+        document.getElementById('spell-feedback').innerHTML = '';
+
+        renderSlots();
+
+        // Prepare Letters Pool (Target Segments + Extras)
+        const bankLetters = shuffleArray([...task.segments, ...task.extraLetters]);
+        const bankContainer = document.getElementById('letter-bank');
+        bankContainer.innerHTML = '';
+
+        bankLetters.forEach((char, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'letter-btn';
+            btn.textContent = char;
+            btn.id = `lbtn-${idx}`;
+            btn.setAttribute('type', 'button');
+
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                handleLetterInput(char, btn.id);
+            });
+
+            bankContainer.appendChild(btn);
+        });
+
+        updateProgress(50 + (currentSpellIndex / activeSpellingTasks.length) * 50);
+    }
+
+    function renderSlots() {
+        const task = activeSpellingTasks[currentSpellIndex];
+        const slotsContainer = document.getElementById('letter-slots');
+        slotsContainer.innerHTML = '';
+
+        for (let i = 0; i < task.segments.length; i++) {
+            const slot = document.createElement('div');
+            slot.className = 'letter-slot';
+            
+            if (i < currentSpellSlots.length) {
+                slot.textContent = currentSpellSlots[i].char;
+                slot.classList.add('filled');
+                
+                // Allow tapping a filled slot to remove it
+                slot.addEventListener('click', () => {
+                    removeSlotItem(i);
+                });
+            } else {
+                slot.textContent = '';
+            }
+            slotsContainer.appendChild(slot);
+        }
+    }
+
+    function handleLetterInput(char, btnId) {
+        const task = activeSpellingTasks[currentSpellIndex];
+        if (currentSpellSlots.length >= task.segments.length) return;
+
+        const btn = document.getElementById(btnId);
+        if (btn) btn.classList.add('used');
+
+        currentSpellSlots.push({ char, btnId });
+        renderSlots();
+
+        if (currentSpellSlots.length === task.segments.length) {
+            checkSpellingWord();
+        }
+    }
+
+    function removeSlotItem(slotIndex) {
+        if (slotIndex >= currentSpellSlots.length) return;
+
+        const item = currentSpellSlots[slotIndex];
+        const btn = document.getElementById(item.btnId);
+        if (btn) btn.classList.remove('used');
+
+        currentSpellSlots.splice(slotIndex, 1);
+        renderSlots();
+        document.getElementById('spell-feedback').innerHTML = '';
+    }
+
+    function resetCurrentWord() {
+        currentSpellSlots.forEach(item => {
+            const btn = document.getElementById(item.btnId);
+            if (btn) btn.classList.remove('used');
+        });
+        currentSpellSlots = [];
+        renderSlots();
+        document.getElementById('spell-feedback').innerHTML = '';
+    }
+
+    function checkSpellingWord() {
+        const task = activeSpellingTasks[currentSpellIndex];
+        const constructed = currentSpellSlots.map(s => s.char).join('');
+
+        if (constructed === task.word) {
+            soundCorrect();
+            updateScore(10);
+            showFeedback('spell-feedback', `🎉 శభాష్! పదం పూర్తయింది: ${task.word}`, 'correct-text');
+            currentSpellIndex++;
+            setTimeout(loadSpellingWord, 900);
+        } else {
+            soundWrong();
+            showFeedback('spell-feedback', '❌ తప్పు క్రమం! అక్షరాన్ని నొక్కి సరిచేయండి.', 'wrong-text');
+        }
+    }
+
+    function skipSpellingWord() {
+        currentSpellIndex++;
+        loadSpellingWord();
+    }
+
+    function showFeedback(elementId, text, className) {
+        const el = document.getElementById(elementId);
+        el.textContent = text;
+        el.className = `feedback-bubble ${className}`;
+    }
+
+    /* ================= GAME OVER & PERMANENT SAVE ================= */
+    function endGame(completedAll) {
+        clearInterval(timerInterval);
+        switchScreen('screen-gameover');
+        updateProgress(100);
+        soundWin();
+
+        const timeTaken = Math.max(1, 300 - timeLeft);
+        let mins = Math.floor(timeTaken / 60);
+        let secs = timeTaken % 60;
+        let timeFormatted = `${mins}m ${secs}s`;
+
+        document.getElementById('final-score').textContent = score;
+        document.getElementById('final-time').textContent = timeFormatted;
+
+        if (completedAll) {
+            document.getElementById('completion-status').textContent = 
+                '🎉 అభినందనలు! మీరు 5 నిమిషాల లోపే అన్ని అభ్యాసాలను పూర్తి చేసి హిందీ పదాలు నేర్చుకున్నారు!';
+        } else {
+            document.getElementById('completion-status').textContent = 
+                'సమయం ముగిసింది! మంచి ప్రయత్నం, మళ్ళీ ఆడి పూర్తి స్కోరు సాధించండి!';
+        }
+
+        updateLiveSessionRecord(true, completedAll);
+    }
+
+    function restartGame() {
+        switchScreen('screen-welcome');
+        document.getElementById('timer').textContent = '05:00';
+        document.getElementById('score').textContent = '0';
+        updateProgress(0);
+    }
+
+    /* ================= EVENT ATTACHMENTS ================= */
+    window.addEventListener('DOMContentLoaded', () => {
+        renderHistoryRecords();
+
+        // Robust direct listeners for buttons
+        document.getElementById('btn-start-game').addEventListener('click', startGame);
+        document.getElementById('btn-skip-to-spell').addEventListener('click', initSpellingGame);
+        document.getElementById('btn-reset-current-word').addEventListener('click', resetCurrentWord);
+        document.getElementById('btn-skip-spell-word').addEventListener('click', skipSpellingWord);
+        document.getElementById('btn-restart-game').addEventListener('click', restartGame);
+    });
+
+    window.addEventListener('beforeunload', () => {
+        if (currentGameId && timerInterval) {
+            updateLiveSessionRecord(true, false);
+        }
+    });
+</script>
+
+</body>
+</html>
